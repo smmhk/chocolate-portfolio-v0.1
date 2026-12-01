@@ -7,8 +7,6 @@ import {
 import { OrderJourney } from './OrderJourney'
 import executiveScreenshot from './assets/dashboard-exec.jpg'
 import channelScreenshot from './assets/dashboard-channel.jpg'
-import onlineSalesScreenshot from './assets/data_studio_online_sales.png'
-import onlineProductScreenshot from './assets/data_studio_online_product.png'
 import './styles.css'
 
 type ResourceDetails = {
@@ -273,19 +271,6 @@ function App() {
             <p><strong>POS coverage.</strong> Lovable stored 400 completed POS purchases. The V1 Square reporting path excluded 61 discounted purchases, leaving 339 completed orders across Downtown Vancouver, Burnaby, and Richmond.</p>
             <ResourceCard resource={liveDashboard} icon={ArrowUpRight} />
           </div>
-          <details className="online-examples" id="online-product-performance">
-            <summary>See the original online dashboard views</summary>
-            <div className="dashboard-screenshots integrated-screenshots">
-              <figure>
-                <img src={onlineSalesScreenshot} alt="Online order counts and amounts with monthly trends" loading="lazy" width={991} height={745} />
-                <figcaption>Online Sales Overview</figcaption>
-              </figure>
-              <figure>
-                <img src={onlineProductScreenshot} alt="Top five online products and category totals by units sold" loading="lazy" width={990} height={741} />
-                <figcaption>Online Product Performance</figcaption>
-              </figure>
-            </div>
-          </details>
         </section>
 
         <section className="section" aria-labelledby="plans-title">

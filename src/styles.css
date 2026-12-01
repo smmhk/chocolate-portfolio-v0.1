@@ -191,9 +191,6 @@ footer { border-top: 1px solid var(--line); }
 .integrated-screenshots a { display: block; }
 .dashboard-context { align-items: center; margin-block: 18px; }
 .dashboard-context > p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
-.online-examples { border-top: 1px solid var(--line); padding-top: 14px; }
-.online-examples summary { color: var(--color-cocoa); cursor: pointer; font-weight: 700; }
-.online-examples[open] summary { margin-bottom: 12px; }
 @media (max-width: 680px) {
   .analytics-summary, .integrated-screenshots, .dashboard-context { grid-template-columns: 1fr; }
   .analytics-summary > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
