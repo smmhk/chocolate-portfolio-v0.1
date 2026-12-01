@@ -36,7 +36,7 @@ const liveDashboard = {
   title: 'Explore the Live Dashboard',
   description: 'Choose a date range to explore simulated online orders, order amounts, and top-selling products.',
   linkLabel: 'Explore the Live Dashboard',
-  url: 'https://datastudio.google.com/s/oscBmjlO6JM',
+  url: 'https://datastudio.google.com/s/nNd9QLthXrc',
 } satisfies ResourceDetails
 
 const workflowSteps: WorkflowStep[] = [
