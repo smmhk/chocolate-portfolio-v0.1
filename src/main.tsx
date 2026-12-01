@@ -213,7 +213,7 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div>
             <p className="project-name">Chocolate Commerce · A Data Engineering Portfolio Project</p>
-            <h1 id="hero-title">From Online &amp; In-Store Orders <span>to One Dashboard</span></h1>
+            <h1 id="hero-title">Online &amp; In-Store Sales <span>in One Dashboard</span></h1>
             <p className="developer-intro">
               Backend Developer transitioning into Data Engineering
               <span aria-hidden="true"> | </span>

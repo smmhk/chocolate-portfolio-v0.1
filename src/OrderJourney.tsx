@@ -134,7 +134,7 @@ export function OrderJourney({ ingestionCodeUrl, getPublicUrl }: {
     <>
       <section className="section" aria-labelledby="data-sources-title">
         <div className="section-heading"><h2 id="data-sources-title">Where the Data Comes From</h2></div>
-        <p className="project-story journey-intro">I built a demo storefront and an in-store POS in Lovable to simulate how a chocolate retailer generates order data. The first analytics workflow starts with the online store. Follow one sample order to see how it’s collected and how it contributes to a Data Studio dashboard.</p>
+        <p className="project-story journey-intro">I built a demo storefront and an in-store POS in Lovable to simulate how a chocolate retailer generates order data. Follow one sample online order to see how it’s collected and how it contributes to a Data Studio dashboard.</p>
         <div className="source-grid">
           {demoSources.map((source) => {
             const publicUrl = getPublicUrl(source.url)

@@ -198,3 +198,5 @@ footer { border-top: 1px solid var(--line); }
   .analytics-summary, .integrated-screenshots, .dashboard-context { grid-template-columns: 1fr; }
   .analytics-summary > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
 }
+
+.dashboard-screenshots figcaption { color: var(--color-cocoa); }
