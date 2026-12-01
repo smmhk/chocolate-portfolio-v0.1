@@ -35,7 +35,7 @@ const screenshots = import.meta.glob<string>('./assets/{demo-,order-}*.{png,jpg,
 const demoSources: DemoSource[] = [
   {
     title: 'Online Store',
-    description: 'This is where the online orders used in the v0.1 analytics workflow are created.',
+    description: 'This storefront creates the synthetic online purchases used in the analytics workflow.',
     screenshotLabel: 'Storefront screenshot pending',
     screenshotPath: './assets/demo-online-store',
     screenshotAlt: 'Charlie’s Chocolate Factory online shop with chocolate products and Add to cart buttons',
@@ -45,7 +45,7 @@ const demoSources: DemoSource[] = [
   },
   {
     title: 'In-Store POS',
-    description: 'This demo simulates in-store sales. Combining in-store and online data for analytics is a future milestone.',
+    description: 'This register simulates in-store purchases across three fictional locations. Eligible orders are sent to Square Sandbox for V1 analytics.',
     screenshotLabel: 'POS register screenshot pending',
     screenshotPath: './assets/demo-pos',
     screenshotAlt: 'Burnaby POS register showing the product grid and order cart side by side',
@@ -180,7 +180,7 @@ export function OrderJourney({ ingestionCodeUrl, getPublicUrl }: {
         </ol>
         <div className="journey-links">
           <a className="resource-link" href="#workflow">Explore the Workflow<ArrowRight size={15} aria-hidden="true" /></a>
-          <a className="resource-link" href="#online-product-performance">See the Online Product Performance chart<ArrowRight size={15} aria-hidden="true" /></a>
+          <a className="resource-link" href="https://datastudio.google.com/u/0/reporting/21ef132e-65f7-4ea7-a45a-7dfe39c5d727/page/p_r6z7q7ge9d">See the Online Product Performance chart<ArrowRight size={15} aria-hidden="true" /></a>
         </div>
       </section>
     </>

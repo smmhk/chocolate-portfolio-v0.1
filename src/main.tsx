@@ -5,6 +5,8 @@ import {
   Workflow, type LucideIcon,
 } from 'lucide-react'
 import { OrderJourney } from './OrderJourney'
+import executiveScreenshot from './assets/dashboard-exec.jpg'
+import channelScreenshot from './assets/dashboard-channel.jpg'
 import onlineSalesScreenshot from './assets/data_studio_online_sales.png'
 import onlineProductScreenshot from './assets/data_studio_online_product.png'
 import './styles.css'
@@ -32,36 +34,40 @@ type ConfirmedPlan = {
 const githubRepositoryUrl = 'https://github.com/smmhk/chocolate-commerce-data-platform'
 const ingestionCodeUrl = `${githubRepositoryUrl}/blob/main/orchestration/kestra/flows/chocolate/workflows/chocolate.online_raw_ingestion.yaml`
 
+const reportUrl = 'https://datastudio.google.com/u/0/reporting/21ef132e-65f7-4ea7-a45a-7dfe39c5d727/page'
+const executiveUrl = reportUrl + '/p_9a4uc9pt9d'
+const channelUrl = reportUrl + '/p_u60jkfqt9d'
+
 const liveDashboard = {
   title: 'Explore the Live Dashboard',
-  description: 'Choose a date range to explore simulated online orders, order amounts, and top-selling products.',
+  description: 'Compare online and in-store sales, then explore store, product, customer, and cohort performance across seven report pages.',
   linkLabel: 'Explore the Live Dashboard',
-  url: 'https://datastudio.google.com/s/nNd9QLthXrc',
+  url: executiveUrl,
 } satisfies ResourceDetails
 
 const workflowSteps: WorkflowStep[] = [
-  { title: 'Data Ingestion', description: 'Collect order data from the online store.', icon: ShoppingBag, url: ingestionCodeUrl },
+  { title: 'Data Ingestion', description: 'Ingest online store CSV exports and retail orders from the Square Sandbox API.', icon: ShoppingBag, url: ingestionCodeUrl },
   {
     title: 'Storage',
-    description: 'Export online orders from PostgreSQL to Cloud Storage as CSV files, then load them into BigQuery for analysis.',
+    description: 'Land both feeds in PostgreSQL, snapshot them to Cloud Storage, and load separate raw datasets into BigQuery.',
     icon: Database,
     url: `${githubRepositoryUrl}/blob/main/orchestration/kestra/flows/chocolate/to_bigquery/online/chocolate.online_orders_to_file.yaml`,
   },
   {
     title: 'dbt Transformations',
-    description: 'Join each order item to its order and product records to add order status, sales date, and product details.',
+    description: 'Align order status and reporting dates across channels. Keep one fact per completed order and a separate fact per item line.',
     icon: Workflow,
-    url: `${githubRepositoryUrl}/blob/main/chocolate_dbt/models/intermediate/int_online_order_items_enriched.sql`,
+    url: `${githubRepositoryUrl}/blob/main/chocolate_dbt/models/intermediate/int_unified_orders.sql`,
   },
   {
     title: 'Analytics Marts',
-    description: 'Summarize completed orders by day and product to report units sold, distinct orders, and line-item totals in CAD.',
+    description: 'Aggregate completed orders by Vancouver business date and channel. Build separate views for stores, products, and customers.',
     icon: LayoutGrid,
-    url: `${githubRepositoryUrl}/blob/main/chocolate_dbt/models/marts/mart_online_product_sales.sql`,
+    url: `${githubRepositoryUrl}/blob/main/chocolate_dbt/models/marts/mart_daily_sales.sql`,
   },
   {
     title: 'Data Studio',
-    description: 'Show the prepared data in a Data Studio dashboard.',
+    description: 'Publish a seven-page report with channel and store comparisons, product trends, and customer insights.',
     icon: ChartNoAxesColumn,
     url: liveDashboard.url,
     linkLabel: liveDashboard.linkLabel,
@@ -78,8 +84,12 @@ const presentation: ResourceDetails = {
 const github: ResourceDetails = { title: 'View the Code on GitHub', description: 'Find the implementation code and technical details for each step.', linkLabel: 'View the Code on GitHub', url: githubRepositoryUrl }
 const confirmedPlans: ConfirmedPlan[] = [
   {
-    title: 'Online and In-Store Order Analysis',
-    description: 'Combine online and in-store order data to understand what sells across channels.',
+    title: 'Payments, refunds, and promotions',
+    description: 'Model payment and refund events, measure promotions, and expand the discounted POS cohort.',
+  },
+  {
+    title: 'Customer analytics and pipeline automation',
+    description: 'Extend loyalty, cohort, and repeat-purchase analysis. Add scheduled runs, validation, and recovery.',
   },
 ]
 
@@ -135,15 +145,15 @@ function BrandMark() {
 function HeroIllustration() {
   return (
     <figure className="hero-figure">
-      <div className="figure-heading"><span className="figure-dot" />Online Analytics</div>
+      <div className="figure-heading"><span className="figure-dot" />Online &amp; POS Analytics</div>
       <div className="figure-path" aria-hidden="true">
-        <div className="figure-node"><ShoppingBag /><span>Order</span></div>
+        <div className="figure-node"><ShoppingBag /><span>Online + POS</span></div>
         <span className="connector"><ArrowRight /></span>
         <div className="figure-node figure-node-center"><Database /><span>Data</span></div>
         <span className="connector"><ArrowRight /></span>
         <div className="figure-node"><ChartNoAxesColumn /><span>Dashboard</span></div>
       </div>
-      <figcaption><span>How order data reaches the dashboard</span><ArrowDownRight size={19} aria-hidden="true" /></figcaption>
+      <figcaption><span>Two order sources, one reporting workflow</span><ArrowDownRight size={19} aria-hidden="true" /></figcaption>
     </figure>
   )
 }
@@ -152,8 +162,8 @@ function WorkflowSection() {
   return (
     <section id="workflow" className="section workflow-section" aria-labelledby="workflow-title">
       <div className="section-heading">
-        <h2 id="workflow-title">Online Analytics Workflow</h2>
-        <span className="completed"><CircleCheck size={16} aria-hidden="true" />Implemented in v0.1</span>
+        <h2 id="workflow-title">Online &amp; POS Analytics Workflow</h2>
+        <span className="completed"><CircleCheck size={16} aria-hidden="true" />Implemented in V1</span>
       </div>
       <ol className="workflow-grid">
         {workflowSteps.map(({ title, description, icon: Icon, url, linkLabel }, index) => (
@@ -180,7 +190,7 @@ function ProjectStory() {
       <div className="project-story">
         <p>When I moved to Canada, I was curious about how often I saw specialty chocolate shops and how people gave chocolate as gifts for special occasions. A Purdys shop near my home got me looking into how chocolate retailers sell across stores and online.</p>
         <p>That raised a data question: <strong>How could a retailer bring online and in-store orders together to understand what sells across channels?</strong> I created <em>Charlie’s Chocolate Factory</em>, a fictional retailer, to explore that question with simulated commerce data.</p>
-        <p>I started with online orders. For v0.1, I built an end-to-end workflow that ingests and stores order data, transforms it with dbt, prepares it for analysis in data marts, and visualizes it in Data Studio. Combining online and in-store data for analysis is a future milestone.</p>
+        <p>I started with online orders, then added in-store purchases from a POS simulator and Square Sandbox. I preserved the original Vancouver business date for retail purchases so both channels could be compared on the same timeline.</p>
       </div>
     </section>
   )
@@ -203,15 +213,15 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div>
             <p className="project-name">Chocolate Commerce · A Data Engineering Portfolio Project</p>
-            <h1 id="hero-title">From Online Orders <span>to a Dashboard</span></h1>
+            <h1 id="hero-title">From Online &amp; In-Store Orders <span>to One Dashboard</span></h1>
             <p className="developer-intro">
               Backend Developer transitioning into Data Engineering
               <span aria-hidden="true"> | </span>
               Building end-to-end data platforms with Python, SQL, GCP &amp; AI-assisted workflows
             </p>
             <p className="hero-description">
-  I built an end-to-end pipeline that loads simulated online orders into BigQuery,
-  transforms them with dbt, and powers a Data Studio dashboard.
+  I built an end-to-end pipeline that brings synthetic online and in-store orders into BigQuery,
+  models them with dbt, and compares both sales channels in Data Studio.
 </p>
 
 <div className="flex flex-wrap items-center gap-x-3">
@@ -237,19 +247,45 @@ function App() {
 
         <section id="dashboard" className="section" aria-labelledby="dashboard-title">
           <div className="section-heading"><h2 id="dashboard-title">Dashboard Walkthrough</h2></div>
-          <div className="dashboard-grid">
-            <div className="dashboard-screenshots">
+          <p className="dashboard-scope">
+            December 1, 2026 report snapshot · Completed synthetic purchases · January 2025–October 2026
+          </p>
+          <dl className="analytics-summary">
+            <div><dt>Completed orders</dt><dd>919</dd><p>580 online · 339 in-store</p></div>
+            <div><dt>Product revenue</dt><dd>CA$56,541.66</dd><p>After product discounts, before tax and shipping</p></div>
+            <div><dt>In-store product revenue</dt><dd>CA$12,947.68</dd><p>22.9% of product revenue across three stores</p></div>
+          </dl>
+          <div className="dashboard-screenshots integrated-screenshots">
+            <figure>
+              <a href={executiveUrl}>
+                <img src={executiveScreenshot} alt="Executive Overview with 919 completed orders, CA$56,541.66 product revenue, and the channel split" loading="lazy" width={720} height={449} />
+              </a>
+              <figcaption>Executive Overview <ArrowUpRight size={15} aria-hidden="true" /></figcaption>
+            </figure>
+            <figure>
+              <a href={channelUrl}>
+                <img src={channelScreenshot} alt="Channel & Store Performance, showing the daily revenue trend and location-level order counts" loading="lazy" width={720} height={449} />
+              </a>
+              <figcaption>Channel &amp; Store Performance <ArrowUpRight size={15} aria-hidden="true" /></figcaption>
+            </figure>
+          </div>
+          <div className="dashboard-context">
+            <p><strong>POS coverage.</strong> Lovable stored 400 completed POS purchases. The V1 Square reporting path excluded 61 discounted purchases, leaving 339 completed orders across Downtown Vancouver, Burnaby, and Richmond.</p>
+            <ResourceCard resource={liveDashboard} icon={ArrowUpRight} />
+          </div>
+          <details className="online-examples" id="online-product-performance">
+            <summary>See the original online dashboard views</summary>
+            <div className="dashboard-screenshots integrated-screenshots">
               <figure>
                 <img src={onlineSalesScreenshot} alt="Online order counts and amounts with monthly trends" loading="lazy" width={991} height={745} />
                 <figcaption>Online Sales Overview</figcaption>
               </figure>
-              <figure id="online-product-performance">
+              <figure>
                 <img src={onlineProductScreenshot} alt="Top five online products and category totals by units sold" loading="lazy" width={990} height={741} />
                 <figcaption>Online Product Performance</figcaption>
               </figure>
             </div>
-            <ResourceCard resource={liveDashboard} icon={ArrowUpRight} unavailable="Public link unavailable" />
-          </div>
+          </details>
         </section>
 
         <section className="section" aria-labelledby="plans-title">
@@ -271,7 +307,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer><div className="shell footer-inner"><span>Chocolate Commerce Data Engineering</span><span>v0.1</span></div></footer>
+      <footer><div className="shell footer-inner"><span>Chocolate Commerce Data Engineering</span><span>V1 · Online &amp; POS</span></div></footer>
     </>
   )
 }
