@@ -2,7 +2,7 @@
 
 What happens after you order a box of chocolates online? Follow a simulated order from checkout to a sales dashboard and see how I built the data pipeline behind it.
 
-🛍️ [Live Portfolio](https://chocolate-commerce-v0-1-en.vercel.app/) · 📊 [Live Dashboard](https://datastudio.google.com/s/oscBmjlO6JM) · 🧑‍💻 [Pipeline & dbt Code](https://github.com/smmhk/chocolate-commerce-data-platform)
+🛍️ [Live Portfolio](https://chocolate-commerce-v0-1-en.vercel.app/) · 📊 [Live Dashboard](https://datastudio.google.com/s/nNd9QLthXrc) · 🧑‍💻 [Pipeline & dbt Code](https://github.com/smmhk/chocolate-commerce-data-platform)
 
 ## 🍬 Follow a chocolate order
 
